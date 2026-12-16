@@ -6,7 +6,7 @@
 /*   By: kmahanin <kmahanin@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:34:03 by kmahanin          #+#    #+#             */
-/*   Updated: 2026/12/05 21:20:56 by kmahanin         ###   ########.fr       */
+/*   Updated: 2026/12/16 17:14:35 by kmahanin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static char	*cut_plate(char **bowl)
 	plate = ft_substr(*bowl, 0, len);
 	remaining = ft_substr(*bowl, len, ft_strlen(*bowl));
 	if (!plate || !remaining)
-		return (free(plate), free(remaining), NULL);
+		return (free(*bowl), *bowl = NULL, free(plate), free(remaining), NULL);
 	free(*bowl);
 	*bowl = remaining;
 	return (plate);
@@ -36,20 +36,24 @@ static char	*cut_plate(char **bowl)
 static int	fill_bowl(int fd, char **bowl, char *spoon)
 {
 	ssize_t	n;
-	char	*tmp;
+	size_t	size[2];
 
+	if (*bowl && ft_strchr(*bowl, '\n'))
+		return (1);
+	size[0] = 0;
+	if (*bowl)
+		size[0] = ft_strlen(*bowl);
+	size[1] = 0;
+	spoon[0] = '\0';
 	n = 1;
-	while ((!*bowl || !ft_strchr(*bowl, '\n')) && n > 0)
+	while (n > 0 && !ft_strchr(spoon, '\n'))
 	{
 		n = read(fd, spoon, BUFFER_SIZE);
 		if (n == -1)
 			return (free(*bowl), *bowl = NULL, 0);
 		spoon[n] = '\0';
-		tmp = gnl_strjoin(*bowl, spoon);
-		if (!tmp)
+		if (!gnl_append(bowl, size, spoon, n))
 			return (0);
-		free(*bowl);
-		*bowl = tmp;
 	}
 	return (1);
 }

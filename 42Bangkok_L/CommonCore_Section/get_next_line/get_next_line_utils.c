@@ -6,7 +6,7 @@
 /*   By: kmahanin <kmahanin@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 19:36:03 by kmahanin          #+#    #+#             */
-/*   Updated: 2026/12/05 20:05:35 by kmahanin         ###   ########.fr       */
+/*   Updated: 2026/12/16 17:04:10 by kmahanin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,34 @@ char	*ft_strchr(const char *s, int c)
 	return (NULL);
 }
 
+int	gnl_append(char **bowl, size_t *size, char *s, size_t n)
+{
+	char	*new;
+	size_t	i;
+
+	if (size[0] + n + 1 > size[1])
+	{
+		size[1] = (size[0] + n + 1) * 2;
+		new = malloc(size[1]);
+		if (!new)
+			return (free(*bowl), *bowl = NULL, 0);
+		i = 0;
+		while (i < size[0])
+		{
+			new[i] = (*bowl)[i];
+			i++;
+		}
+		free(*bowl);
+		*bowl = new;
+	}
+	i = 0;
+	while (i < n)
+		(*bowl)[size[0]++] = s[i++];
+	(*bowl)[size[0]] = '\0';
+	return (1);
+}
+
+/*
 char	*gnl_strjoin(char *s1, char *s2)
 {
 	char	*str_sum;
@@ -49,6 +77,7 @@ char	*gnl_strjoin(char *s1, char *s2)
 	str_sum[j] = '\0';
 	return (str_sum);
 }
+*/
 
 size_t	ft_strlen(const char *str)
 {
