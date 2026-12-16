@@ -30,8 +30,8 @@ Only `read`, `malloc` and `free` are used. The project does not use `libft`,
 
 | File | Content |
 |---|---|
-| `get_next_line.c` | `get_next_line()` and its static helper `cut_plate()` |
-| `get_next_line_utils.c` | `ft_strchr`, `gnl_strjoin`, `ft_strlen`, `ft_substr` |
+| `get_next_line.c` | `get_next_line()` and its static helpers `fill_bowl()` and `cut_plate()` |
+| `get_next_line_utils.c` | `ft_strchr`, `gnl_append`, `ft_strlen`, `ft_substr` |
 | `get_next_line.h` | Prototypes, includes and the default `BUFFER_SIZE` |
 
 ### Compilation
@@ -102,12 +102,13 @@ plate at a time.
 
 1. If `fd < 0` or `BUFFER_SIZE <= 0`, return `NULL`.
 2. Allocate `spoon`.
-3. **Read loop.** While `bowl` has no `\n` and the file is not finished:
+3. **Read loop** (`fill_bowl`). If the leftover in `bowl` already has a `\n`, skip
+   reading. Otherwise, until `spoon` contains a `\n` or the file is finished:
    - `n = read(fd, spoon, BUFFER_SIZE)`
    - if `n == -1`: free `spoon` and `bowl`, set `bowl = NULL`, return `NULL`
    - add the terminating `'\0'`: `spoon[n] = '\0'`
-   - append it: `bowl = gnl_strjoin(bowl, spoon)`. This frees the old `bowl` and
-     accepts `bowl == NULL` on the first call.
+   - append it with `gnl_append`, which tracks the length and capacity of `bowl`
+     and allocates a bigger buffer only when there is not enough room.
 4. Free `spoon`.
 5. If `bowl` is `NULL` or empty, there is nothing left. Free it, set it to
    `NULL` and return `NULL`.
@@ -142,16 +143,17 @@ File content: `"Hello\n42 Bangkok\nlast line"`
 - **`spoon` is heap-allocated.** `BUFFER_SIZE` can be very large (for example
   `10000000`). A stack array of that size could overflow the stack, but
   `malloc` can handle it.
-- **The string length grows as needed.** `bowl` grows with `gnl_strjoin`, so a
-  line can be any length, whatever the value of `BUFFER_SIZE`.
+- **`bowl` grows geometrically.** When it is full, `gnl_append` allocates twice
+  the required size, so a long line needs only a few reallocations, even with
+  `BUFFER_SIZE=1`.
 - **Every path frees its memory.** On every error path and at end of file, all
   memory is freed and `bowl` is reset to `NULL`, so nothing leaks.
 
-**Trade-off.** Each `gnl_strjoin` copies the whole `bowl` again. With a very
-small `BUFFER_SIZE` (such as `1`) and a very long line, the run time grows
-quadratically with the line length. The results are still correct. A
-growable buffer with spare capacity would avoid this cost, but the code would
-be more complex. For normal line lengths, the simpler version is good enough.
+**Trade-off.** `cut_plate` copies the leftover into a new string on every call.
+With a very large `BUFFER_SIZE` and a file made of many short lines, the leftover
+is large and is copied once per line, so the run time grows quadratically. The
+results are still correct. Keeping a read index would avoid this, at the cost
+of more state to manage.
 
 ## Resources
 
@@ -163,18 +165,14 @@ be more complex. For normal line lengths, the simpler version is good enough.
 
 ### Use of AI
 
-I used an AI assistant (Claude) as a tutor and reviewer, not to write the
-solution:
+I used an AI assistant (Claude) as a tutor, reviewer and coding assistant:
 
-- **Understanding the subject:** explanations of what `get_next_line` must do, of
-  how `BUFFER_SIZE` is set with `-D`, and of how `read()` behaves (its return values,
-  and the missing `'\0'`).
-- **Review:** after I wrote each part (the header, the utils, the read loop,
-  `cut_plate`), it compiled my code and ran `norminette`, then pointed out
-  errors. Examples: a comma used instead of `&&` in the loop condition, a
-  `NULL` `bowl` on the first call, an empty `bowl` at EOF that caused endless
-  calls, memory leaks, and lines over the 25-line limit.
-- **Testing:** it ran my code with several `BUFFER_SIZE` values and edge-case
-  files under `valgrind`.
-
-The algorithm, the variable names and the code in this repository are my own.
+- **Understanding the subject:** `BUFFER_SIZE`, `read()`, static variables and
+  the overall algorithm.
+- **Review and debugging:** it compiled my code, ran `norminette`, pointed out
+  errors and in several places gave me the exact fix.
+- **Code written with or by the AI:** `cut_plate` was completed from a skeleton
+  and corrections it provided. `gnl_append` and the current version of
+  `fill_bowl` were written by the AI to fix a performance problem.
+- **Testing:** it ran test suites, `valgrind` and edge-case tests.
+- **Documentation:** this README was drafted by the AI.
