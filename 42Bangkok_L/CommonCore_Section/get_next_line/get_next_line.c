@@ -26,14 +26,36 @@ static char	*cut_plate(char **bowl)
 		len = ft_strlen(*bowl);
 	plate = ft_substr(*bowl, 0, len);
 	remaining = ft_substr(*bowl, len, ft_strlen(*bowl));
+	if (!plate || !remaining)
+		return (free(plate), free(remaining), NULL);
 	free(*bowl);
 	*bowl = remaining;
 	return (plate);
 }
 
+static int	fill_bowl(int fd, char **bowl, char *spoon)
+{
+	ssize_t	n;
+	char	*tmp;
+
+	n = 1;
+	while ((!*bowl || !ft_strchr(*bowl, '\n')) && n > 0)
+	{
+		n = read(fd, spoon, BUFFER_SIZE);
+		if (n == -1)
+			return (free(*bowl), *bowl = NULL, 0);
+		spoon[n] = '\0';
+		tmp = gnl_strjoin(*bowl, spoon);
+		if (!tmp)
+			return (0);
+		free(*bowl);
+		*bowl = tmp;
+	}
+	return (1);
+}
+
 char	*get_next_line(int fd)
 {
-	ssize_t		n;
 	char		*spoon;
 	static char	*bowl;
 
@@ -42,15 +64,8 @@ char	*get_next_line(int fd)
 	spoon = malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!spoon)
 		return (NULL);
-	n = 1;
-	while ((!bowl || !ft_strchr(bowl, '\n')) && n > 0)
-	{
-		n = read(fd, spoon, BUFFER_SIZE);
-		if (n == -1)
-			return (free(spoon), free(bowl), bowl = NULL, NULL);
-		spoon[n] = '\0';
-		bowl = gnl_strjoin(bowl, spoon);
-	}
+	if (!fill_bowl(fd, &bowl, spoon))
+		return (free(spoon), NULL);
 	free(spoon);
 	if (!bowl || !bowl[0])
 		return (free(bowl), bowl = NULL, NULL);
