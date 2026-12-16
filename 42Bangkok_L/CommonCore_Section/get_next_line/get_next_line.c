@@ -6,7 +6,7 @@
 /*   By: kmahanin <kmahanin@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:34:03 by kmahanin          #+#    #+#             */
-/*   Updated: 2026/12/16 17:14:35 by kmahanin         ###   ########.fr       */
+/*   Updated: 2026/12/16 21:22:34 by kmahanin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,9 +65,9 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	spoon = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+	spoon = malloc((size_t)BUFFER_SIZE + 1);
 	if (!spoon)
-		return (NULL);
+		return (free(bowl), bowl = NULL, NULL);
 	if (!fill_bowl(fd, &bowl, spoon))
 		return (free(spoon), NULL);
 	free(spoon);

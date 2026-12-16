@@ -6,7 +6,7 @@
 /*   By: kmahanin <kmahanin@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 19:36:03 by kmahanin          #+#    #+#             */
-/*   Updated: 2026/12/16 17:04:10 by kmahanin         ###   ########.fr       */
+/*   Updated: 2026/12/16 21:22:36 by kmahanin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,30 +54,6 @@ int	gnl_append(char **bowl, size_t *size, char *s, size_t n)
 	(*bowl)[size[0]] = '\0';
 	return (1);
 }
-
-/*
-char	*gnl_strjoin(char *s1, char *s2)
-{
-	char	*str_sum;
-	size_t	i;
-	size_t	j;
-
-	if (!s1)
-		s1 = "";
-	str_sum = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
-	if (!str_sum)
-		return (NULL);
-	i = 0;
-	j = 0;
-	while (s1[i])
-		str_sum[j++] = s1[i++];
-	i = 0;
-	while (s2[i])
-		str_sum[j++] = s2[i++];
-	str_sum[j] = '\0';
-	return (str_sum);
-}
-*/
 
 size_t	ft_strlen(const char *str)
 {
