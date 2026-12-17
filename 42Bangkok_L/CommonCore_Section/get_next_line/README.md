@@ -30,8 +30,8 @@ Only `read`, `malloc` and `free` are used. The project does not use `libft`,
 
 | File | Content |
 |---|---|
-| `get_next_line.c` | `get_next_line()` and its static helpers `fill_bowl()` and `cut_plate()` |
-| `get_next_line_utils.c` | `ft_strchr`, `gnl_append`, `ft_strlen`, `ft_substr` |
+| `get_next_line.c` | `get_next_line()`, its static helpers `fill_bowl()` and `cut_plate()`, and `gnl_free_zero()` |
+| `get_next_line_utils.c` | `ft_strchr`, `gnl_append`, `ft_strlen`, `ft_substr`, `gnl_free_null` |
 | `get_next_line.h` | Prototypes, includes and the default `BUFFER_SIZE` |
 
 ### Compilation
@@ -147,7 +147,10 @@ File content: `"Hello\n42 Bangkok\nlast line"`
   the required size, so a long line needs only a few reallocations, even with
   `BUFFER_SIZE=1`.
 - **Every path frees its memory.** On every error path and at end of file, all
-  memory is freed and `bowl` is reset to `NULL`, so nothing leaks.
+  memory is freed and `bowl` is reset to `NULL`, so nothing leaks. Two small
+  helpers do the cleanup so that each `return` stays a single instruction, as
+  the Norm asks: `gnl_free_zero` (returns `0`, for the `int` functions) and
+  `gnl_free_null` (returns `NULL`, for the functions that return a pointer).
 
 **Trade-off.** `cut_plate` copies the leftover into a new string on every call.
 With a very large `BUFFER_SIZE` and a file made of many short lines, the leftover

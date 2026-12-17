@@ -6,7 +6,7 @@
 /*   By: kmahanin <kmahanin@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 19:36:03 by kmahanin          #+#    #+#             */
-/*   Updated: 2026/12/16 21:22:36 by kmahanin         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:03:55 by kmahanin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ int	gnl_append(char **bowl, size_t *size, char *s, size_t n)
 		size[1] = (size[0] + n + 1) * 2;
 		new = malloc(size[1]);
 		if (!new)
-			return (free(*bowl), *bowl = NULL, 0);
+			return (gnl_free_zero(bowl));
 		i = 0;
 		while (i < size[0])
 		{
@@ -92,4 +92,20 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	}
 	sstr[i] = '\0';
 	return (sstr);
+}
+
+char	*gnl_free_null(char **bowl, char *spoon, char *remaining, char *plate)
+{
+	if (*bowl)
+	{
+		free(*bowl);
+		*bowl = NULL;
+	}
+	if (spoon)
+		free(spoon);
+	if (remaining)
+		free(remaining);
+	if (plate)
+		free(plate);
+	return (NULL);
 }

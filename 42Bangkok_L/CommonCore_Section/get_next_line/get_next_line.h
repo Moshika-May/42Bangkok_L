@@ -6,7 +6,7 @@
 /*   By: kmahanin <kmahanin@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 16:11:57 by kmahanin          #+#    #+#             */
-/*   Updated: 2026/12/16 17:14:47 by kmahanin         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:03:56 by kmahanin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,5 +26,7 @@ char	*ft_strchr(const char *s, int c);
 int		gnl_append(char **bowl, size_t *size, char *s, size_t n);
 size_t	ft_strlen(const char *str);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
+int		gnl_free_zero(char **bowl);
+char	*gnl_free_null(char **bowl, char *spoon, char *a, char *b);
 
 #endif

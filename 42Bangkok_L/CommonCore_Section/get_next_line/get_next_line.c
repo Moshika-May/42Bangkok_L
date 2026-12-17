@@ -6,7 +6,7 @@
 /*   By: kmahanin <kmahanin@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:34:03 by kmahanin          #+#    #+#             */
-/*   Updated: 2026/12/16 21:22:34 by kmahanin         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:03:57 by kmahanin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static char	*cut_plate(char **bowl)
 	plate = ft_substr(*bowl, 0, len);
 	remaining = ft_substr(*bowl, len, ft_strlen(*bowl));
 	if (!plate || !remaining)
-		return (free(*bowl), *bowl = NULL, free(plate), free(remaining), NULL);
+		return (gnl_free_null(bowl, NULL, remaining, plate));
 	free(*bowl);
 	*bowl = remaining;
 	return (plate);
@@ -50,7 +50,7 @@ static int	fill_bowl(int fd, char **bowl, char *spoon)
 	{
 		n = read(fd, spoon, BUFFER_SIZE);
 		if (n == -1)
-			return (free(*bowl), *bowl = NULL, 0);
+			return (gnl_free_zero(bowl));
 		spoon[n] = '\0';
 		if (!gnl_append(bowl, size, spoon, n))
 			return (0);
@@ -67,11 +67,18 @@ char	*get_next_line(int fd)
 		return (NULL);
 	spoon = malloc((size_t)BUFFER_SIZE + 1);
 	if (!spoon)
-		return (free(bowl), bowl = NULL, NULL);
+		return (gnl_free_null(&bowl, NULL, NULL, NULL));
 	if (!fill_bowl(fd, &bowl, spoon))
-		return (free(spoon), NULL);
+		return (gnl_free_null(&bowl, spoon, NULL, NULL));
 	free(spoon);
 	if (!bowl || !bowl[0])
-		return (free(bowl), bowl = NULL, NULL);
+		return (gnl_free_null(&bowl, NULL, NULL, NULL));
 	return (cut_plate(&bowl));
+}
+
+int	gnl_free_zero(char **bowl)
+{
+	free(*bowl);
+	*bowl = NULL;
+	return (0);
 }
