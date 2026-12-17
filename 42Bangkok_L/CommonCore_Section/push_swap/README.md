@@ -75,8 +75,8 @@ The thresholds are those of the subject. With 5 numbers or less, selection sort 
 
 ## Contributions
 
-- cninyawe: <to complete>
-- <login2>: <to complete>
+- cninyawe: everything else. That covers argument parsing, the stack and operations, the medium (chunk sort) and complex (quick sort) algorithms, the adaptive selection in `sort.c`, `checker_bonus.c`, the Makefile and the README.
+- kmahanin: `bench.c` (benchmark mode), `init.c` (stack initialisation), `sort_small.c` (sorting for 5 numbers or fewer) and `sort_simple.c` (selection sort, O(n²)).
 
 ## Resources
 
