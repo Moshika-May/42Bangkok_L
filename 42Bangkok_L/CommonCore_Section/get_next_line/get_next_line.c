@@ -6,7 +6,7 @@
 /*   By: kmahanin <kmahanin@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:34:03 by kmahanin          #+#    #+#             */
-/*   Updated: 2026/12/17 12:03:57 by kmahanin         ###   ########.fr       */
+/*   Updated: 2026/12/17 20:23:51 by kmahanin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,13 +19,13 @@ static char	*cut_plate(char **bowl)
 	char	*plate;
 	char	*nl;
 
-	nl = ft_strchr(*bowl, '\n');
+	nl = gnl_strchr(*bowl, '\n');
 	if (nl)
 		len = (nl - *bowl) + 1;
 	else
-		len = ft_strlen(*bowl);
-	plate = ft_substr(*bowl, 0, len);
-	remaining = ft_substr(*bowl, len, ft_strlen(*bowl));
+		len = gnl_strlen(*bowl);
+	plate = gnl_substr(*bowl, 0, len);
+	remaining = gnl_substr(*bowl, len, gnl_strlen(*bowl));
 	if (!plate || !remaining)
 		return (gnl_free_null(bowl, NULL, remaining, plate));
 	free(*bowl);
@@ -38,15 +38,15 @@ static int	fill_bowl(int fd, char **bowl, char *spoon)
 	ssize_t	n;
 	size_t	size[2];
 
-	if (*bowl && ft_strchr(*bowl, '\n'))
+	if (*bowl && gnl_strchr(*bowl, '\n'))
 		return (1);
 	size[0] = 0;
 	if (*bowl)
-		size[0] = ft_strlen(*bowl);
+		size[0] = gnl_strlen(*bowl);
 	size[1] = 0;
 	spoon[0] = '\0';
 	n = 1;
-	while (n > 0 && !ft_strchr(spoon, '\n'))
+	while (n > 0 && !gnl_strchr(spoon, '\n'))
 	{
 		n = read(fd, spoon, BUFFER_SIZE);
 		if (n == -1)
@@ -81,4 +81,16 @@ int	gnl_free_zero(char **bowl)
 	free(*bowl);
 	*bowl = NULL;
 	return (0);
+}
+
+void	gnl_copy(char *dst, const char *src, size_t n)
+{
+	size_t	i;
+
+	i = 0;
+	while (i < n)
+	{
+		dst[i] = src[i];
+		i++;
+	}
 }

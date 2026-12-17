@@ -6,13 +6,13 @@
 /*   By: kmahanin <kmahanin@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 19:36:03 by kmahanin          #+#    #+#             */
-/*   Updated: 2026/12/17 12:03:55 by kmahanin         ###   ########.fr       */
+/*   Updated: 2026/12/17 20:23:53 by kmahanin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-char	*ft_strchr(const char *s, int c)
+char	*gnl_strchr(const char *s, int c)
 {
 	size_t	i;
 
@@ -31,7 +31,6 @@ char	*ft_strchr(const char *s, int c)
 int	gnl_append(char **bowl, size_t *size, char *s, size_t n)
 {
 	char	*new;
-	size_t	i;
 
 	if (size[0] + n + 1 > size[1])
 	{
@@ -39,23 +38,17 @@ int	gnl_append(char **bowl, size_t *size, char *s, size_t n)
 		new = malloc(size[1]);
 		if (!new)
 			return (gnl_free_zero(bowl));
-		i = 0;
-		while (i < size[0])
-		{
-			new[i] = (*bowl)[i];
-			i++;
-		}
+		gnl_copy(new, *bowl, size[0]);
 		free(*bowl);
 		*bowl = new;
 	}
-	i = 0;
-	while (i < n)
-		(*bowl)[size[0]++] = s[i++];
+	gnl_copy(*bowl + size[0], s, n);
+	size[0] += n;
 	(*bowl)[size[0]] = '\0';
 	return (1);
 }
 
-size_t	ft_strlen(const char *str)
+size_t	gnl_strlen(const char *str)
 {
 	size_t	n;
 
@@ -68,7 +61,7 @@ size_t	ft_strlen(const char *str)
 	return (n);
 }
 
-char	*ft_substr(char const *s, unsigned int start, size_t len)
+char	*gnl_substr(char const *s, unsigned int start, size_t len)
 {
 	size_t	s_len;
 	size_t	i;
@@ -76,7 +69,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 
 	if (!s)
 		return (NULL);
-	s_len = ft_strlen(s);
+	s_len = gnl_strlen(s);
 	if (start > s_len)
 		start = s_len;
 	if (len > s_len - start)

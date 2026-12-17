@@ -30,8 +30,8 @@ Only `read`, `malloc` and `free` are used. The project does not use `libft`,
 
 | File | Content |
 |---|---|
-| `get_next_line.c` | `get_next_line()`, its static helpers `fill_bowl()` and `cut_plate()`, and `gnl_free_zero()` |
-| `get_next_line_utils.c` | `ft_strchr`, `gnl_append`, `ft_strlen`, `ft_substr`, `gnl_free_null` |
+| `get_next_line.c` | `get_next_line()`, its static helpers `fill_bowl()` and `cut_plate()`, `gnl_free_zero()` and `gnl_copy()` |
+| `get_next_line_utils.c` | `gnl_strchr`, `gnl_append`, `gnl_strlen`, `gnl_substr`, `gnl_free_null` |
 | `get_next_line.h` | Prototypes, includes and the default `BUFFER_SIZE` |
 
 ### Compilation
@@ -113,10 +113,10 @@ plate at a time.
 5. If `bowl` is `NULL` or empty, there is nothing left. Free it, set it to
    `NULL` and return `NULL`.
 6. **Cut** (`cut_plate(&bowl)`):
-   - find the `\n` with `ft_strchr`
-   - `len = (nl - bowl) + 1` if a `\n` was found, otherwise `len = ft_strlen(bowl)`
-   - `plate = ft_substr(bowl, 0, len)`: the line to return
-   - `remaining = ft_substr(bowl, len, ...)`: the leftover
+   - find the `\n` with `gnl_strchr`
+   - `len = (nl - bowl) + 1` if a `\n` was found, otherwise `len = gnl_strlen(bowl)`
+   - `plate = gnl_substr(bowl, 0, len)`: the line to return
+   - `remaining = gnl_substr(bowl, len, ...)`: the leftover
    - free the old `bowl` and set `bowl = remaining`
 7. Return `plate`.
 
